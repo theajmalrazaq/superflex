@@ -1271,18 +1271,3 @@ body.superflex-login-page.superflex-login-dark #forgot-password-popup .forgot-pa
     font-size: 14px !important;
   }
 }
-
-html,
-body,
-* {
-  scrollbar-width: none !important;
-  -ms-overflow-style: none !important;
-}
-
-html::-webkit-scrollbar,
-body::-webkit-scrollbar,
-*::-webkit-scrollbar {
-  display: none !important;
-  width: 0 !important;
-  height: 0 !important;
-}
