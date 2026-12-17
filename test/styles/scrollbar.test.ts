@@ -10,6 +10,7 @@ describe("scrollbar styles", () => {
     expect(appStyles).toContain("width: 10px;");
     expect(appStyles).toContain("background-color: rgba(35, 0, 82, 0.28);");
     expect(appStyles).toContain(".dark *::-webkit-scrollbar-thumb");
+    expect(appStyles).not.toContain(".scrollbar-hide");
     expect(appStyles).not.toContain("body::-webkit-scrollbar");
     expect(appStyles).not.toContain("html::-webkit-scrollbar");
   });
