@@ -15,8 +15,9 @@ describe("scrollbar styles", () => {
     expect(appStyles).not.toContain("html::-webkit-scrollbar");
   });
 
-  it("does not hide scrollbars on the login page", () => {
-    expect(loginStyles).not.toContain("scrollbar-width: none");
-    expect(loginStyles).not.toContain("::-webkit-scrollbar");
+  it("hides scrollbars on the login page", () => {
+    expect(loginStyles).toContain("scrollbar-width: none !important;");
+    expect(loginStyles).toContain("html:has(body.superflex-login-page)::-webkit-scrollbar");
+    expect(loginStyles).toContain("body.superflex-login-page::-webkit-scrollbar");
   });
 });
