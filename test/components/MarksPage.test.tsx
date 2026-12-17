@@ -63,6 +63,8 @@ it("shows weighted class averages for every section and Grand Total", () => {
   expect(markup[1]).toContain(">~3.00<");
   expect(markup[2]).toContain("Grand Total Marks");
   expect(markup[2]).toContain(">~10.40<");
+  expect(markup[2]).toContain("– ~");
+  expect(markup[1]).not.toContain("– ~");
 });
 
 it("shows recalculated section and overall averages after a best-of simulation", () => {

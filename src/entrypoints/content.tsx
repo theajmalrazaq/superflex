@@ -9,6 +9,7 @@ import { getExtensionUrl } from "../utils/extensionApi";
 import { clearActiveStudentId } from "../utils/studentIdentity";
 import { cleanStorageOnce } from "../utils/clean";
 import { isInternalNavigationAnchor, startNavigationLoading } from "../utils/navigationLoading";
+import { installPageScrollbar } from "../utils/pageScrollbar";
 import "../styles/tailwind.css";
 
 export default defineContentScript({
@@ -30,6 +31,8 @@ export default defineContentScript({
 
     const loginPaths = new Set(["/login", "/login/index", "/login/logout"]);
     const isLoginPage = loginPaths.has(window.location.pathname.replace(/\/$/, "").toLowerCase());
+
+    if (!isLoginPage) installPageScrollbar();
 
     const isSessionExpired = () => {
       const txt = (

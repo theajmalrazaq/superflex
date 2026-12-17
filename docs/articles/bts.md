@@ -37,8 +37,11 @@ Community feedback revealed calculation errors in SGPA logic (#7), incorrect gra
 **Phase 5: Version 6 - Product System**
 Shared bottom sheets and UI primitives unified settings and setup flows; typed parsers normalized portal HTML; persisted preference stores kept interface choices predictable; Octopus AI streamed from Google Gemini with model fallback; and campus faculty data powered instructor selection and attendance-review drafts.
 
-**Phase 6: Version 7 - Mobile, Android & Unified System (Current)**
-The current v7.0.0 release extends the full React + WXT bundle into a native Android WebView app (`android/`) via a `chrome.*` compatibility shim, introduces a mobile floating bottom dock with Octopus AI quick access, tightens mobile heatmaps/modals/skeletons, preserves all assessment categories, supports profile editing from any screen, and wraps AES-GCM 256-bit Auto-Fill credentials with an isolated device key configurable directly in Settings.
+**Phase 6: Version 7 - Mobile, Android & Unified System (Previous)**
+The v7.0.0 release extended the full React + WXT bundle into a native Android WebView app (`android/`) via a `chrome.*` compatibility shim, introduced a mobile floating bottom dock with Octopus AI quick access, tightened mobile heatmaps/modals/skeletons, preserved all assessment categories, supported profile editing from any screen, and wrapped AES-GCM 256-bit Auto-Fill credentials with an isolated device key configurable directly in Settings.
+
+**Phase 7: Version 8 - Navigation & Assessment Polish (Current)**
+The v8.0.0 release adds compact, auto-hiding pill scrollbars to page and sidebar scrolling, and displays the weighted class score range alongside the Grand Total average.
 
 ---
 

@@ -305,6 +305,18 @@ export const AssessmentView = ({
               ~{(section.stats?.weightedAvg ?? 0).toFixed(2)}
             </b>
           </span>
+          {isGrandTotal && (
+            <span
+              className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600 dark:bg-white/[.08] dark:text-slate-300 sm:py-1.5"
+              title="Class minimum and maximum converted to course weight"
+            >
+              Range{" "}
+              <b className="ml-1 text-slate-900 dark:text-white">
+                ~{(section.stats?.weightedMin ?? 0).toFixed(2)} – ~
+                {(section.stats?.weightedMax ?? 0).toFixed(2)}
+              </b>
+            </span>
+          )}
           <span
             className={`rounded-full bg-slate-100 px-3 py-1 text-xs font-bold dark:bg-white/[.08] sm:py-1.5 ${performanceColor}`}
           >

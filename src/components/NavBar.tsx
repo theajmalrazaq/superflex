@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowLeft,
   Award,
@@ -73,6 +73,100 @@ const ICONS = {
 };
 
 const DEFAULT_ICON = FileText;
+
+function SidebarScrollArea({ children }: { children: React.ReactNode }) {
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [thumbTop, setThumbTop] = useState(0);
+  const [canScroll, setCanScroll] = useState(false);
+  const [isThumbVisible, setIsThumbVisible] = useState(false);
+  const dragRef = useRef<{ pointerY: number } | null>(null);
+  const hideTimerRef = useRef<number | null>(null);
+
+  const showThumb = useCallback(() => {
+    setIsThumbVisible(true);
+    if (hideTimerRef.current !== null) window.clearTimeout(hideTimerRef.current);
+    hideTimerRef.current = window.setTimeout(() => setIsThumbVisible(false), 900);
+  }, []);
+
+  useEffect(() => {
+    const scroll = scrollRef.current;
+    if (!scroll) return;
+    const update = () => {
+      const maxScroll = scroll.scrollHeight - scroll.clientHeight;
+      const trackHeight = trackRef.current?.clientHeight ?? 0;
+      setCanScroll(maxScroll > 1 && trackHeight > 0);
+      setThumbTop(maxScroll > 0 ? (scroll.scrollTop / maxScroll) * Math.max(0, trackHeight - 36) : 0);
+    };
+    const handleScroll = () => {
+      update();
+      showThumb();
+    };
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(scroll);
+    if (scroll.firstElementChild) observer.observe(scroll.firstElementChild);
+    scroll.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      observer.disconnect();
+      scroll.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", update);
+      if (hideTimerRef.current !== null) window.clearTimeout(hideTimerRef.current);
+    };
+  }, [children, showThumb]);
+
+  const scrollToPointer = (pointerY: number, grabOffset = 18) => {
+    const scroll = scrollRef.current;
+    const track = trackRef.current;
+    if (!scroll || !track) return;
+    const maxThumbTop = Math.max(0, track.clientHeight - 36);
+    const nextTop = Math.min(maxThumbTop, Math.max(0, pointerY - track.getBoundingClientRect().top - grabOffset));
+    scroll.scrollTop = maxThumbTop > 0 ? (nextTop / maxThumbTop) * (scroll.scrollHeight - scroll.clientHeight) : 0;
+  };
+
+  return (
+    <div className="relative min-h-0 flex-1">
+      <div ref={scrollRef} className="sf-sidebar-scroll h-full overflow-y-auto overscroll-contain px-2.5 py-2.5 sm:px-3 sm:py-5">
+        {children}
+      </div>
+      <div
+        ref={trackRef}
+        aria-hidden="true"
+        className={`sf-sidebar-scroll-track absolute bottom-2 right-0 top-2 z-10 w-[10px] transition-opacity duration-150 ${canScroll && isThumbVisible ? "opacity-100" : "pointer-events-none opacity-0"}`}
+        onPointerDown={(event) => {
+          showThumb();
+          if (event.target === event.currentTarget) scrollToPointer(event.clientY);
+        }}
+        onPointerMove={(event) => {
+          if (dragRef.current) {
+            showThumb();
+            scrollToPointer(event.clientY, dragRef.current.pointerY);
+          }
+        }}
+        onPointerUp={() => { dragRef.current = null; }}
+        onPointerCancel={() => { dragRef.current = null; }}
+      >
+        <div
+          className="absolute left-0 top-0 h-9 w-[10px] touch-none rounded-full border border-white/25 bg-white"
+          style={{ transform: `translateY(${thumbTop}px)` }}
+          onPointerDown={(event) => {
+            event.preventDefault();
+            event.stopPropagation();
+            dragRef.current = { pointerY: event.clientY - (trackRef.current?.getBoundingClientRect().top ?? 0) - thumbTop };
+            (event.currentTarget.parentElement as HTMLDivElement | null)?.setPointerCapture(event.pointerId);
+          }}
+          onPointerMove={(event) => {
+            const drag = dragRef.current;
+            if (drag) scrollToPointer(event.clientY, drag.pointerY);
+          }}
+          onPointerUp={() => { dragRef.current = null; }}
+          onPointerCancel={() => { dragRef.current = null; }}
+        />
+      </div>
+    </div>
+  );
+}
 
 function readCachedSidebarLinks() {
   const links = readLocalJson("superflex-sidebar-links", [], sidebarLinksSchema);
@@ -407,9 +501,9 @@ function NavBar({ currentPage = "", onAttendanceLinkFound, onLinksFound }: NavBa
         </a>
       </div>
 
-      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2.5 py-2.5 sm:px-3 sm:py-5">
+      <SidebarScrollArea>
         {renderGroups()}
-      </div>
+      </SidebarScrollArea>
 
       <div className="space-y-2 p-3 sm:space-y-3 sm:p-4">
         <div>

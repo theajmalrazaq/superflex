@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Release version (e.g. 7.0.0)"
+        description: "Release version (e.g. 8.0.0)"
         required: true
-        default: "7.0.0"
+        default: "8.0.0"
         type: string
       changelog:
         description: "Release Changelog / What's Changed"

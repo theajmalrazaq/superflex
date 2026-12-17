@@ -24,7 +24,7 @@
 
 ## Overview
 
-SuperFlex (`v7.0.0`) is an open-source Chrome extension and Android WebView wrapper that replaces the dated Flex Student Portal interface with a responsive React experience. It keeps the university portal as the source of truth while adding clearer dashboards, academic tools, optional AI assistance, instructor workflows, mobile navigation, and an AES-GCM encrypted login Auto-Fill vault.
+SuperFlex (`v8.0.0`) is an open-source Chrome extension and Android WebView wrapper that replaces the dated Flex Student Portal interface with a responsive React experience. It keeps the university portal as the source of truth while adding clearer dashboards, academic tools, optional AI assistance, instructor workflows, mobile navigation, and an AES-GCM encrypted login Auto-Fill vault.
 
 SuperFlex runs on the client side. It has no SuperFlex backend, analytics pipeline, advertising SDK, or telemetry service.
 
@@ -108,7 +108,7 @@ Read the full [Privacy Policy](docs/articles/privacy.md).
 
 ### Android
 
-SuperFlex v7.0.0 runs natively on Android via its built-in WebView shell ([android/README.md](android/README.md)) and also works in extension-capable Chromium Android browsers such as [Quetta Browser](https://www.quetta.net/features/extensions).
+SuperFlex v8.0.0 runs natively on Android via its built-in WebView shell ([android/README.md](android/README.md)) and also works in extension-capable Chromium Android browsers such as [Quetta Browser](https://www.quetta.net/features/extensions).
 
 1. Download `SuperFlex.apk` from [GitHub Releases](https://github.com/theajmalrazaq/superflex/releases) (or build locally with `bun run android:build`).
 2. Install the APK on your Android device and sign in to `flexstudent.nu.edu.pk`.
@@ -190,7 +190,7 @@ docs/
 
 ## Version notes
 
-**v7.0.0** expands SuperFlex across desktop, mobile browsers, and a standalone Android WebView app (`android/`), introduces a bottom-docked mobile navigation bar with Octopus AI quick access and active Speed Dial states, refines bottom-sheet modal spacing and responsive layouts, preserves full assessment categories (including ungraded and participation items), adds one-tap profile photo access from any screen, and stores optional Auto-Fill credentials in an AES-GCM 256-bit device-wrapped vault configurable directly in Settings. Historical implementation notes remain in [Behind the Scenes](docs/articles/bts.md), clearly separated from current behavior.
+**v8.0.0** adds compact, auto-hiding pill scrollbars across the page and navigation, and shows the class score range alongside the weighted Grand Total average. Historical implementation notes remain in [Behind the Scenes](docs/articles/bts.md).
 
 ## Contributing
 
